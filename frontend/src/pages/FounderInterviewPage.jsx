@@ -102,15 +102,11 @@ export function FounderInterviewPage() {
       <PageHeader
         title={`AI Founder Interview — ${activeCompany.name}`}
         subtitle="10 adaptive, company-specific strategic questions asked one at a time. Answers update your profile and Signal Stack."
-        badge={
-          <Badge tone="purple">
-            {answeredCount}/{questions.length} Completed
-          </Badge>
-        }
+        badge={<Badge tone="purple">{answeredCount}/{questions.length} Completed</Badge>}
         actions={
           <Link
             to="/profile"
-            className="rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             View Updated Profile
           </Link>
@@ -120,8 +116,8 @@ export function FounderInterviewPage() {
       <ErrorBanner error={error} onRetry={() => load(true)} />
 
       {feedback && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-          <Sparkles className="h-4 w-4 shrink-0 text-emerald-400" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+          <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>{feedback}</span>
         </div>
       )}
@@ -132,17 +128,13 @@ export function FounderInterviewPage() {
         <EmptyState icon={MessageSquare} title="No Questions Generated" description="Run Company Research first." />
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
-          {/* Active Question Card */}
           <div className="glass-card rounded-2xl p-6 lg:col-span-2">
-            {/* Progress Bar */}
             <div className="mb-5">
-              <div className="mb-1.5 flex items-center justify-between text-xs text-slate-400">
-                <span>
-                  Question {currentIndex + 1} of {questions.length}
-                </span>
+              <div className="mb-1.5 flex items-center justify-between text-xs text-slate-500">
+                <span>Question {currentIndex + 1} of {questions.length}</span>
                 <span>{Math.round((answeredCount / questions.length) * 100)}% Complete</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
                   className="gradient-brand h-full transition-all duration-300"
                   style={{ width: `${(answeredCount / questions.length) * 100}%` }}
@@ -162,9 +154,9 @@ export function FounderInterviewPage() {
                   )}
                 </div>
 
-                <h2 className="text-xl font-bold leading-snug text-white">{currentQ.question_text}</h2>
-                <p className="text-xs text-slate-400">
-                  <span className="font-semibold text-purple-300">Why we ask this:</span> {currentQ.rationale}
+                <h2 className="text-xl font-bold leading-snug text-slate-900">{currentQ.question_text}</h2>
+                <p className="text-xs text-slate-600">
+                  <span className="font-semibold text-purple-700">Why we ask this:</span> {currentQ.rationale}
                 </p>
 
                 <textarea
@@ -172,7 +164,7 @@ export function FounderInterviewPage() {
                   value={draftAnswer}
                   onChange={(e) => setDraftAnswer(e.target.value)}
                   placeholder="Enter your strategic answer here (or edit your previous answer)..."
-                  className="w-full rounded-xl border border-white/15 bg-charcoal p-4 text-sm text-white placeholder-slate-500 focus:border-purple-500 focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-900 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -180,7 +172,7 @@ export function FounderInterviewPage() {
                     type="button"
                     onClick={() => handleSubmit(true)}
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
                   >
                     <SkipForward className="h-4 w-4" />
                     Skip Confidential Question
@@ -190,7 +182,7 @@ export function FounderInterviewPage() {
                     type="button"
                     onClick={() => handleSubmit(false)}
                     disabled={saving}
-                    className="gradient-brand inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 disabled:opacity-60"
+                    className="gradient-brand inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 disabled:opacity-60"
                   >
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     {currentQ.answered ? "Update Answer & Profile" : "Save Answer & Continue"}
@@ -200,9 +192,8 @@ export function FounderInterviewPage() {
             )}
           </div>
 
-          {/* Question Navigator & Edit List */}
           <div className="glass-card rounded-2xl p-5">
-            <h3 className="mb-3 text-sm font-bold text-white">Interview Roadmap (Click to Edit)</h3>
+            <h3 className="mb-3 text-sm font-bold text-slate-900">Interview Roadmap (Click to Edit)</h3>
             <div className="max-h-[480px] space-y-2 overflow-y-auto pr-1">
               {questions.map((q, idx) => (
                 <button
@@ -210,16 +201,16 @@ export function FounderInterviewPage() {
                   onClick={() => selectQuestion(idx)}
                   className={`flex w-full items-start justify-between gap-2 rounded-xl border p-3 text-left transition ${
                     idx === currentIndex
-                      ? "border-purple-500/60 bg-purple-500/15"
-                      : "border-white/10 bg-panel hover:border-white/25"
+                      ? "border-purple-400 bg-purple-50"
+                      : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-white"
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
                       <span>#{q.question_order}</span>
                       <span className="truncate">{q.topic}</span>
                     </div>
-                    <p className="mt-1 line-clamp-1 text-[11px] text-slate-400">
+                    <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">
                       {q.is_skipped ? "Skipped (confidential)" : q.answer_text || "Not answered yet"}
                     </p>
                   </div>
@@ -227,10 +218,10 @@ export function FounderInterviewPage() {
                     q.is_skipped ? (
                       <SkipForward className="h-4 w-4 shrink-0 text-slate-400" />
                     ) : (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                     )
                   ) : (
-                    <Edit3 className="h-4 w-4 shrink-0 text-slate-500" />
+                    <Edit3 className="h-4 w-4 shrink-0 text-slate-400" />
                   )}
                 </button>
               ))}
