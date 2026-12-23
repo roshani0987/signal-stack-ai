@@ -29,8 +29,8 @@ Built with **React.js + Vite + Tailwind CSS + Recharts + Lucide Icons** on the f
    - Generates, saves, prints, and exports ReportLab PDF briefings strictly grounded in stored evidence. Never fabricates developments when a category has zero verified signals.
 7. **APScheduler Automation (`backend/app/scheduler/`):**
    - Weekly monitoring & brief generation job + Monthly source health audit generating `SourceHealthReport` records, plus manual trigger endpoints.
-8. **14-Page Dark SaaS UI (`frontend/src/pages/`):**
-   - Dark charcoal/black theme with purple & electric-blue gradient accents, collapsible sidebar, global search, live activity notifications, and Recharts analytics.
+8. **14-Page White-Background SaaS UI (`frontend/src/pages/`):**
+   - Clean white background (`#FFFFFF`) with purple & electric-blue gradient accents, collapsible sidebar, global search, live activity notifications, and Recharts analytics.
 
 ---
 

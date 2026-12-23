@@ -4,7 +4,7 @@ Use this step-by-step walkthrough to record a crisp 5–10 minute demonstration 
 
 ### Minute 0:00 – 1:00 | Landing Page & Architecture Overview
 - Open `http://localhost:5173`.
-- Highlight the dark charcoal SaaS UI, purple/electric-blue accents, collapsible sidebar (14 pages), top active company selector, global search, and live notifications bell.
+- Highlight the clean white-background SaaS UI, purple/electric-blue accents, collapsible sidebar (14 pages), top active company selector, global search, and live notifications bell.
 - Explain how the backend runs on FastAPI + SQLite + APScheduler with zero paid APIs.
 
 ### Minute 1:00 – 2:30 | Company Setup & Automated Research (`MeetUniversity`)
