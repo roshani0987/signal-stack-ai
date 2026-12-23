@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #07070b;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
   }
 
@@ -14,31 +14,31 @@
     height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #0d0e14;
+    background: #f8fafc;
   }
   ::-webkit-scrollbar-thumb {
-    background: #272b3f;
+    background: #cbd5e1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #6d28d9;
+    background: #7c3aed;
   }
 }
 
 .gradient-brand {
-  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #c084fc 0%, #60a5fa 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .glass-card {
-  background: linear-gradient(180deg, rgba(19, 21, 31, 0.94) 0%, rgba(13, 14, 20, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08);
 }
 
 @media print {
@@ -54,7 +54,7 @@
   .print-container {
     background: #ffffff !important;
     color: #0f172a !important;
-    border: none !important;
+    border: 1px solid #e2e8f0 !important;
     box-shadow: none !important;
   }
 }
