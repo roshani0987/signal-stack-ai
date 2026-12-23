@@ -79,7 +79,7 @@ export function CompanyResearchPage() {
           <button
             onClick={handleRunResearch}
             disabled={running}
-            className="gradient-brand inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 disabled:opacity-60"
+            className="gradient-brand inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-md shadow-purple-500/20 disabled:opacity-60"
           >
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             {running ? "Crawling Public Web..." : "Re-Run Live Research"}
@@ -90,7 +90,7 @@ export function CompanyResearchPage() {
       <ErrorBanner error={error} onRetry={load} />
 
       {runResult && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           Research completed in <b>{runResult.meta?.provider_mode}</b> — crawled{" "}
           <b>{runResult.meta?.crawled_pages_count}</b> page(s), found <b>{runResult.meta?.sitemap_urls_count}</b> sitemap URLs,
           and processed <b>{runResult.meta?.search_hits_count}</b> search hits ({runResult.competitors_count} competitors).
@@ -101,77 +101,75 @@ export function CompanyResearchPage() {
         <LoadingSpinner label="Loading research findings..." />
       ) : (
         <>
-          {/* Crawl Telemetry */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="glass-card rounded-2xl p-4">
-              <p className="text-xs uppercase text-slate-400">Website Crawl Status</p>
-              <p className="mt-1 text-lg font-bold text-white">{meta.site_crawl_status || "COMPLETED"}</p>
+              <p className="text-xs font-semibold uppercase text-slate-500">Website Crawl Status</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">{meta.site_crawl_status || "COMPLETED"}</p>
               <a
                 href={activeCompany.website}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 inline-flex items-center gap-1 text-xs text-blue-400 hover:underline"
+                className="mt-1 inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
               >
                 {activeCompany.website} <ExternalLink className="h-3 w-3" />
               </a>
             </div>
             <div className="glass-card rounded-2xl p-4">
-              <p className="text-xs uppercase text-slate-400">Pages & Sitemaps</p>
-              <p className="mt-1 text-lg font-bold text-white">
+              <p className="text-xs font-semibold uppercase text-slate-500">Pages & Sitemaps</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">
                 {meta.crawled_pages_count ?? 0} pages • {meta.sitemap_urls_count ?? 0} sitemap
               </p>
-              <p className="mt-1 text-xs text-slate-400">Robots.txt compliant</p>
+              <p className="mt-1 text-xs text-slate-500">Robots.txt compliant</p>
             </div>
             <div className="glass-card rounded-2xl p-4">
-              <p className="text-xs uppercase text-slate-400">Search Records Analyzed</p>
-              <p className="mt-1 text-lg font-bold text-white">{meta.search_hits_count ?? 0}</p>
-              <p className="mt-1 text-xs text-slate-400">DuckDuckGo + Google News RSS</p>
+              <p className="text-xs font-semibold uppercase text-slate-500">Search Records Analyzed</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">{meta.search_hits_count ?? 0}</p>
+              <p className="mt-1 text-xs text-slate-500">DuckDuckGo + Google News RSS</p>
             </div>
             <div className="glass-card rounded-2xl p-4">
-              <p className="text-xs uppercase text-slate-400">Synthesis Engine</p>
-              <p className="mt-1 truncate text-sm font-bold text-purple-300">{meta.provider_mode || "Rule-Based Fallback"}</p>
-              <p className="mt-1 text-xs text-slate-400">Zero fabricated evidence</p>
+              <p className="text-xs font-semibold uppercase text-slate-500">Synthesis Engine</p>
+              <p className="mt-1 truncate text-sm font-bold text-purple-700">{meta.provider_mode || "Rule-Based Fallback"}</p>
+              <p className="mt-1 text-xs text-slate-500">Zero fabricated evidence</p>
             </div>
           </div>
 
-          {/* 3-Column Epistemic Separation */}
           <div className="grid gap-5 lg:grid-cols-3">
-            <div className="glass-card rounded-2xl border border-emerald-500/20 p-5">
-              <div className="mb-3 flex items-center gap-2 text-emerald-300">
+            <div className="glass-card rounded-2xl border border-emerald-200 p-5">
+              <div className="mb-3 flex items-center gap-2 text-emerald-700">
                 <ShieldCheck className="h-5 w-5" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">Verified Facts</h3>
               </div>
-              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-200">
+              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-700">
                 {(profile?.verified_facts || []).map((f, idx) => (
-                  <li key={idx} className="rounded-xl bg-emerald-500/5 p-2.5 ring-1 ring-emerald-500/15">
+                  <li key={idx} className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-2.5">
                     {f}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="glass-card rounded-2xl border border-purple-500/20 p-5">
-              <div className="mb-3 flex items-center gap-2 text-purple-300">
+            <div className="glass-card rounded-2xl border border-purple-200 p-5">
+              <div className="mb-3 flex items-center gap-2 text-purple-700">
                 <Lightbulb className="h-5 w-5" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">AI Interpretations</h3>
               </div>
-              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-200">
+              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-700">
                 {(profile?.ai_interpretations || []).map((f, idx) => (
-                  <li key={idx} className="rounded-xl bg-purple-500/5 p-2.5 ring-1 ring-purple-500/15">
+                  <li key={idx} className="rounded-xl border border-purple-100 bg-purple-50/70 p-2.5">
                     {f}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="glass-card rounded-2xl border border-amber-500/20 p-5">
-              <div className="mb-3 flex items-center gap-2 text-amber-300">
+            <div className="glass-card rounded-2xl border border-amber-200 p-5">
+              <div className="mb-3 flex items-center gap-2 text-amber-700">
                 <HelpCircle className="h-5 w-5" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">Unverified Assumptions</h3>
               </div>
-              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-200">
+              <ul className="space-y-2.5 text-xs leading-relaxed text-slate-700">
                 {(profile?.unverified_assumptions || []).map((f, idx) => (
-                  <li key={idx} className="rounded-xl bg-amber-500/5 p-2.5 ring-1 ring-amber-500/15">
+                  <li key={idx} className="rounded-xl border border-amber-100 bg-amber-50/70 p-2.5">
                     {f}
                   </li>
                 ))}
