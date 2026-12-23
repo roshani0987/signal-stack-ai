@@ -82,7 +82,7 @@ export function CompanyProfilePage() {
           <>
             <button
               onClick={handleSyncInterview}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Sync Interview Answers
@@ -101,8 +101,8 @@ export function CompanyProfilePage() {
       <ErrorBanner error={error} onRetry={load} />
 
       {msg && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm text-emerald-200">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           <span>{msg}</span>
         </div>
       )}
@@ -111,109 +111,107 @@ export function CompanyProfilePage() {
         <LoadingSpinner />
       ) : (
         <div className="space-y-6">
-          <div className="glass-card rounded-2xl p-6 space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-purple-300">Strategic Overview</h2>
+          <div className="glass-card space-y-4 rounded-2xl p-6">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-purple-700">Strategic Overview</h2>
             {editing ? (
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="md:col-span-2">
-                  <label className="mb-1 block text-xs text-slate-400">Overview</label>
+                  <label className="mb-1 block text-xs text-slate-600">Overview</label>
                   <textarea
                     rows={3}
                     value={form.overview}
                     onChange={(e) => setForm({ ...form, overview: e.target.value })}
-                    className="w-full rounded-xl border border-white/15 bg-charcoal p-3 text-sm text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-slate-400">Business Model</label>
+                  <label className="mb-1 block text-xs text-slate-600">Business Model</label>
                   <textarea
                     rows={3}
                     value={form.business_model}
                     onChange={(e) => setForm({ ...form, business_model: e.target.value })}
-                    className="w-full rounded-xl border border-white/15 bg-charcoal p-3 text-sm text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs text-slate-400">Positioning</label>
+                  <label className="mb-1 block text-xs text-slate-600">Positioning</label>
                   <textarea
                     rows={3}
                     value={form.positioning}
                     onChange={(e) => setForm({ ...form, positioning: e.target.value })}
-                    className="w-full rounded-xl border border-white/15 bg-charcoal p-3 text-sm text-white"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
                   />
                 </div>
               </div>
             ) : (
               <div className="grid gap-5 md:grid-cols-2">
                 <div className="md:col-span-2">
-                  <p className="text-sm leading-relaxed text-slate-200">{p?.overview}</p>
+                  <p className="text-sm leading-relaxed text-slate-700">{p?.overview}</p>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-4">
-                  <p className="text-xs font-semibold uppercase text-slate-400">Business Model</p>
-                  <p className="mt-1.5 text-sm text-slate-200">{p?.business_model}</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-semibold uppercase text-slate-500">Business Model</p>
+                  <p className="mt-1.5 text-sm text-slate-800">{p?.business_model}</p>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] p-4">
-                  <p className="text-xs font-semibold uppercase text-slate-400">Industry Positioning</p>
-                  <p className="mt-1.5 text-sm text-slate-200">{p?.positioning}</p>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-semibold uppercase text-slate-500">Industry Positioning</p>
+                  <p className="mt-1.5 text-sm text-slate-800">{p?.positioning}</p>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Offerings, Customers, Priorities */}
           <div className="grid gap-5 md:grid-cols-3">
             <div className="glass-card rounded-2xl p-5">
-              <h3 className="mb-3 text-sm font-bold text-white">Products & Services</h3>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <h3 className="mb-3 text-sm font-bold text-slate-900">Products & Services</h3>
+              <ul className="space-y-2 text-xs text-slate-700">
                 {(p?.products_services || []).map((item, i) => (
-                  <li key={i} className="rounded-lg bg-white/5 px-3 py-2">{item}</li>
+                  <li key={i} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">{item}</li>
                 ))}
               </ul>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <h3 className="mb-3 text-sm font-bold text-white">Target Customers</h3>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <h3 className="mb-3 text-sm font-bold text-slate-900">Target Customers</h3>
+              <ul className="space-y-2 text-xs text-slate-700">
                 {(p?.target_customers || []).map((item, i) => (
-                  <li key={i} className="rounded-lg bg-white/5 px-3 py-2">{item}</li>
+                  <li key={i} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">{item}</li>
                 ))}
               </ul>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <h3 className="mb-3 text-sm font-bold text-white">Strategic Priorities</h3>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <h3 className="mb-3 text-sm font-bold text-slate-900">Strategic Priorities</h3>
+              <ul className="space-y-2 text-xs text-purple-800">
                 {(p?.strategic_priorities || []).map((item, i) => (
-                  <li key={i} className="rounded-lg bg-purple-500/10 px-3 py-2 text-purple-200">{item}</li>
+                  <li key={i} className="rounded-lg border border-purple-200 bg-purple-50 px-3 py-2">{item}</li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Verified vs AI Interpretations vs Unverified Assumptions */}
           <div className="grid gap-5 lg:grid-cols-3">
             <div className="glass-card rounded-2xl p-5">
-              <div className="mb-3 flex items-center gap-2 text-emerald-400">
+              <div className="mb-3 flex items-center gap-2 text-emerald-700">
                 <ShieldCheck className="h-4 w-4" />
                 <h3 className="text-sm font-bold">Verified Facts & Leadership Inputs</h3>
               </div>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <ul className="space-y-2 text-xs text-slate-700">
                 {(p?.verified_facts || []).map((f, i) => (
-                  <li key={i} className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-2.5">{f}</li>
+                  <li key={i} className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5">{f}</li>
                 ))}
               </ul>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <h3 className="mb-3 text-sm font-bold text-purple-300">AI-Generated Interpretations</h3>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <h3 className="mb-3 text-sm font-bold text-purple-700">AI-Generated Interpretations</h3>
+              <ul className="space-y-2 text-xs text-slate-700">
                 {(p?.ai_interpretations || []).map((f, i) => (
-                  <li key={i} className="rounded-lg border border-purple-500/20 bg-purple-500/5 p-2.5">{f}</li>
+                  <li key={i} className="rounded-lg border border-purple-200 bg-purple-50/70 p-2.5">{f}</li>
                 ))}
               </ul>
             </div>
             <div className="glass-card rounded-2xl p-5">
-              <h3 className="mb-3 text-sm font-bold text-amber-300">Unverified Assumptions</h3>
-              <ul className="space-y-2 text-xs text-slate-300">
+              <h3 className="mb-3 text-sm font-bold text-amber-700">Unverified Assumptions</h3>
+              <ul className="space-y-2 text-xs text-slate-700">
                 {(p?.unverified_assumptions || []).map((f, i) => (
-                  <li key={i} className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-2.5">{f}</li>
+                  <li key={i} className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5">{f}</li>
                 ))}
               </ul>
             </div>
