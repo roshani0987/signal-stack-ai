@@ -178,21 +178,21 @@ def generate_monday_brief(
 
 def _render_signal_list_html(items: List[Dict[str, Any]], empty_msg: str) -> str:
     if not items:
-        return f"<p style='color:#94A3B8;font-style:italic;'>{escape(empty_msg)}</p>"
+        return f"<p style='color:#475569;font-style:italic;'>{escape(empty_msg)}</p>"
     blocks = []
     for item in items[:6]:
         blocks.append(
-            f"<div style='border:1px solid #27272A;border-left:4px solid #8B5CF6;border-radius:8px;padding:12px;margin-bottom:10px;background:#111116;'>"
-            f"<div style='font-weight:700;color:#F8FAFC;'>{escape(item['title'])} "
-            f"<span style='font-size:12px;color:#A78BFA;'>({item['priority_tier']} • {item['total_score']}/100)</span></div>"
-            f"<div style='font-size:12px;color:#94A3B8;margin:4px 0;'>"
-            f"<b>Source:</b> <a style='color:#60A5FA;' href='{escape(item['direct_url'])}'>{escape(item['original_source'])}</a> | "
+            f"<div style='border:1px solid #E2E8F0;border-left:4px solid #7C3AED;border-radius:8px;padding:12px;margin-bottom:10px;background:#FFFFFF;'>"
+            f"<div style='font-weight:700;color:#0F172A;'>{escape(item['title'])} "
+            f"<span style='font-size:12px;color:#7C3AED;'>({item['priority_tier']} • {item['total_score']}/100)</span></div>"
+            f"<div style='font-size:12px;color:#475569;margin:4px 0;'>"
+            f"<b>Source:</b> <a style='color:#2563EB;' href='{escape(item['direct_url'])}'>{escape(item['original_source'])}</a> | "
             f"<b>Published:</b> {escape(item['publication_date'])} | "
             f"<b>Discovered:</b> {escape(item['discovery_date'])} | "
             f"<b>Verification:</b> {escape(item['verification_status'])}</div>"
-            f"<div style='font-size:13px;color:#E2E8F0;margin:6px 0;'><b>Evidence:</b> \"{escape(item['evidence_snippet'])}\"</div>"
-            f"<div style='font-size:13px;color:#CBD5E1;'><b>Business Impact:</b> {escape(item['business_impact'])}</div>"
-            f"<div style='font-size:13px;color:#34D399;margin-top:4px;'><b>Recommended Action:</b> {escape(item['recommended_action'])}</div>"
+            f"<div style='font-size:13px;color:#1E293B;margin:6px 0;'><b>Evidence:</b> \"{escape(item['evidence_snippet'])}\"</div>"
+            f"<div style='font-size:13px;color:#334155;'><b>Business Impact:</b> {escape(item['business_impact'])}</div>"
+            f"<div style='font-size:13px;color:#047857;margin-top:4px;'><b>Recommended Action:</b> {escape(item['recommended_action'])}</div>"
             f"</div>"
         )
     return "".join(blocks)
@@ -204,31 +204,31 @@ def _render_brief_html(payload: Dict[str, Any]) -> str:
         "<ul>"
         + "".join(
             f"<li><b>[{escape(a['priority'])}]</b> {escape(a['action_title'])} "
-            f"(<a style='color:#60A5FA;' href='{escape(a['source_url'])}'>source</a>)</li>"
+            f"(<a style='color:#2563EB;' href='{escape(a['source_url'])}'>source</a>)</li>"
             for a in sec["8_recommended_actions"]
         )
         + "</ul>"
         if sec["8_recommended_actions"]
-        else "<p style='color:#94A3B8;font-style:italic;'>No recommended actions generated yet due to empty signal set.</p>"
+        else "<p style='color:#475569;font-style:italic;'>No recommended actions generated yet due to empty signal set.</p>"
     )
     watch_html = "<ul>" + "".join(f"<li>{escape(w)}</li>" for w in sec["9_watchlist"]) + "</ul>"
     appendix_html = (
         "<ul>"
         + "".join(
             f"<li>[{escape(a['category'])}] <b>{escape(a['source_name'])}</b> — "
-            f"<a style='color:#60A5FA;' href='{escape(a['url'])}'>{escape(a['url'])}</a> ({escape(a['verification_status'])})</li>"
+            f"<a style='color:#2563EB;' href='{escape(a['url'])}'>{escape(a['url'])}</a> ({escape(a['verification_status'])})</li>"
             for a in sec["10_source_appendix"]
         )
         + "</ul>"
         if sec["10_source_appendix"]
-        else "<p style='color:#94A3B8;'>No sources cited.</p>"
+        else "<p style='color:#475569;'>No sources cited.</p>"
     )
 
     return f"""
-    <div style="font-family:Inter,Arial,sans-serif;background:#09090B;color:#F8FAFC;padding:24px;border:1px solid #27272A;border-radius:12px;">
-      <h1 style="margin:0;color:#F8FAFC;">{escape(payload['company_name'])} — Monday Morning Executive Brief</h1>
-      <p style="color:#94A3B8;margin-top:4px;">{escape(payload['industry'])} | {escape(payload['period_label'])} | <a style="color:#60A5FA;" href="{escape(payload['website'])}">{escape(payload['website'])}</a></p>
-      <hr style="border:none;border-top:1px solid #27272A;margin:16px 0;" />
+    <div style="font-family:Inter,Arial,sans-serif;background:#FFFFFF;color:#0F172A;padding:24px;border:1px solid #E2E8F0;border-radius:12px;">
+      <h1 style="margin:0;color:#0F172A;">{escape(payload['company_name'])} — Monday Morning Executive Brief</h1>
+      <p style="color:#475569;margin-top:4px;">{escape(payload['industry'])} | {escape(payload['period_label'])} | <a style="color:#2563EB;" href="{escape(payload['website'])}">{escape(payload['website'])}</a></p>
+      <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;" />
       <h3>1. Executive Summary</h3>
       <p>{escape(sec['1_executive_summary'])}</p>
       <h3>2. Customer Signals</h3>
@@ -240,7 +240,7 @@ def _render_brief_html(payload: Dict[str, Any]) -> str:
       <h3>5. Internal Business Intelligence</h3>
       {_render_signal_list_html(sec['5_internal_intelligence'], 'No internal documents uploaded or analyzed during this monitoring window.')}
       <h3>6. Opportunities Identified</h3>
-      <p style="color:#94A3B8;">{escape(sec['6_opportunities']['note'])}</p>
+      <p style="color:#475569;">{escape(sec['6_opportunities']['note'])}</p>
       {_render_signal_list_html(sec['6_opportunities']['items'], 'No evidenced opportunities detected.')}
       <h3>7. Risks & Threats</h3>
       {_render_signal_list_html(sec['7_risks_and_threats'], 'No active threat signals detected in this monitoring window.')}
