@@ -68,34 +68,34 @@ export function MondayBriefPage() {
 
   const renderSignalGroup = (title, items, emptyText) => (
     <section className="glass-card print-container rounded-2xl p-5">
-      <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-purple-300">{title}</h3>
+      <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-purple-700">{title}</h3>
       {!items || items.length === 0 ? (
-        <p className="text-xs italic text-slate-400">{emptyText}</p>
+        <p className="text-xs italic text-slate-500">{emptyText}</p>
       ) : (
         <div className="space-y-3">
           {items.map((item, idx) => (
-            <div key={idx} className="rounded-xl border border-white/10 bg-charcoal p-4">
+            <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-sm font-bold text-white">{item.title}</h4>
+                <h4 className="text-sm font-bold text-slate-900">{item.title}</h4>
                 <Badge tone={item.priority_tier === "HIGH" ? "rose" : "blue"}>
                   {item.priority_tier} • {item.total_score}/100
                 </Badge>
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-3 text-[11px] text-slate-400">
-                <span>Source: <b className="text-slate-200">{item.original_source}</b></span>
+              <div className="mt-1.5 flex flex-wrap gap-3 text-[11px] text-slate-500">
+                <span>Source: <b className="text-slate-800">{item.original_source}</b></span>
                 <span>Published: {item.publication_date}</span>
                 <span>Discovered: {item.discovery_date}</span>
-                <span>Verification: <b className="text-emerald-300">{item.verification_status}</b></span>
+                <span>Verification: <b className="text-emerald-700">{item.verification_status}</b></span>
               </div>
-              <p className="mt-2 text-xs italic text-slate-300">"{item.evidence_snippet}"</p>
-              <p className="mt-1.5 text-xs text-slate-300"><b>Impact:</b> {item.business_impact}</p>
-              <p className="mt-1 text-xs text-emerald-300"><b>Action:</b> {item.recommended_action}</p>
+              <p className="mt-2 text-xs italic text-slate-700">"{item.evidence_snippet}"</p>
+              <p className="mt-1.5 text-xs text-slate-700"><b>Impact:</b> {item.business_impact}</p>
+              <p className="mt-1 text-xs text-emerald-700"><b>Action:</b> {item.recommended_action}</p>
               {item.direct_url?.startsWith("http") && (
                 <a
                   href={item.direct_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-xs text-blue-400 hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
                 >
                   {item.direct_url} <ExternalLink className="h-3 w-3" />
                 </a>
@@ -118,7 +118,7 @@ export function MondayBriefPage() {
               <select
                 value={activeBrief?.id || ""}
                 onChange={(e) => setSelectedId(Number(e.target.value))}
-                className="rounded-xl border border-white/15 bg-panel px-3 py-2 text-xs text-white"
+                className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800"
               >
                 {briefs.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -141,16 +141,16 @@ export function MondayBriefPage() {
                   href={api.getBriefPdfUrl(activeBrief.id)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-panel px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                 >
-                  <Download className="h-3.5 w-3.5 text-blue-400" />
+                  <Download className="h-3.5 w-3.5 text-blue-600" />
                   Export PDF
                 </a>
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-panel px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                 >
-                  <Printer className="h-3.5 w-3.5 text-purple-400" />
+                  <Printer className="h-3.5 w-3.5 text-purple-600" />
                   Print Report
                 </button>
               </>
@@ -171,14 +171,13 @@ export function MondayBriefPage() {
         />
       ) : (
         <div className="space-y-5">
-          {/* 1. Executive Summary */}
-          <section className="glass-card print-container rounded-2xl border border-purple-500/25 p-6">
+          <section className="glass-card print-container rounded-2xl border border-purple-200 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-bold text-white">{activeBrief.title}</h2>
+              <h2 className="text-lg font-bold text-slate-900">{activeBrief.title}</h2>
               <Badge tone="emerald">Saved Brief #{activeBrief.id}</Badge>
             </div>
-            <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-purple-300">1. Executive Summary</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-200">{sec["1_executive_summary"]}</p>
+            <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-purple-700">1. Executive Summary</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">{sec["1_executive_summary"]}</p>
           </section>
 
           {renderSignalGroup("2. Customer Signals", sec["2_customer_signals"], "No meaningful customer signals collected in this period.")}
@@ -186,17 +185,16 @@ export function MondayBriefPage() {
           {renderSignalGroup("4. Market Intelligence", sec["4_market_intelligence"], "No meaningful market or regulatory developments collected in this period.")}
           {renderSignalGroup("5. Internal Business Intelligence", sec["5_internal_intelligence"], "No internal documents uploaded or analyzed in this period.")}
 
-          {/* 6. Opportunities */}
           <section className="glass-card print-container rounded-2xl p-5">
-            <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-emerald-300">6. Opportunities Identified</h3>
-            <p className="mb-3 text-xs text-slate-400">{sec["6_opportunities"]?.note}</p>
+            <h3 className="mb-2 text-sm font-bold uppercase tracking-wider text-emerald-700">6. Opportunities Identified</h3>
+            <p className="mb-3 text-xs text-slate-500">{sec["6_opportunities"]?.note}</p>
             <div className="space-y-2.5">
               {(sec["6_opportunities"]?.items || []).map((o, idx) => (
-                <div key={idx} className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5 text-xs">
-                  <p className="font-bold text-white">{o.title}</p>
-                  <p className="mt-1 text-emerald-200">{o.recommended_action}</p>
+                <div key={idx} className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs">
+                  <p className="font-bold text-slate-900">{o.title}</p>
+                  <p className="mt-1 text-emerald-800">{o.recommended_action}</p>
                   {o.direct_url?.startsWith("http") && (
-                    <a href={o.direct_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-blue-400 hover:underline">
+                    <a href={o.direct_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-blue-600 hover:underline">
                       {o.direct_url}
                     </a>
                   )}
@@ -207,26 +205,25 @@ export function MondayBriefPage() {
 
           {renderSignalGroup("7. Risks & Threats", sec["7_risks_and_threats"], "No active risks or threats detected in this period.")}
 
-          {/* 8. Recommended Actions */}
           <section className="glass-card print-container rounded-2xl p-5">
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-purple-300">8. Recommended Actions for This Week</h3>
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-purple-700">8. Recommended Actions for This Week</h3>
             {(!activeBrief.actions || activeBrief.actions.length === 0) ? (
-              <p className="text-xs italic text-slate-400">No actions generated yet.</p>
+              <p className="text-xs italic text-slate-500">No actions generated yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {activeBrief.actions.map((act) => (
-                  <div key={act.id} className="flex flex-col gap-2 rounded-xl border border-white/10 bg-charcoal p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div key={act.id} className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <div className="flex items-center gap-2">
                         <Badge tone={act.priority === "HIGH" ? "rose" : "amber"}>{act.priority}</Badge>
-                        <span className="text-xs font-semibold text-white">{act.action_title}</span>
+                        <span className="text-xs font-semibold text-slate-900">{act.action_title}</span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-400">{act.rationale}</p>
+                      <p className="mt-1 text-[11px] text-slate-500">{act.rationale}</p>
                     </div>
                     <select
                       value={act.status}
                       onChange={(e) => handleActionStatus(act.id, e.target.value)}
-                      className="no-print rounded-lg border border-white/15 bg-panel px-2.5 py-1 text-xs text-white"
+                      className="no-print rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800"
                     >
                       <option value="OPEN">OPEN</option>
                       <option value="IN_PROGRESS">IN_PROGRESS</option>
@@ -238,26 +235,24 @@ export function MondayBriefPage() {
             )}
           </section>
 
-          {/* 9. Watchlist */}
           <section className="glass-card print-container rounded-2xl p-5">
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-blue-300">9. What We Should Watch</h3>
-            <ul className="space-y-2 text-xs text-slate-300">
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-blue-700">9. What We Should Watch</h3>
+            <ul className="space-y-2 text-xs text-slate-700">
               {(sec["9_watchlist"] || []).map((w, i) => (
-                <li key={i} className="rounded-lg bg-white/5 px-3 py-2">{w}</li>
+                <li key={i} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">{w}</li>
               ))}
             </ul>
           </section>
 
-          {/* 10. Source Appendix */}
           <section className="glass-card print-container rounded-2xl p-5">
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-300">10. Source Appendix</h3>
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-700">10. Source Appendix</h3>
             <div className="space-y-1.5 text-xs">
               {(sec["10_source_appendix"] || []).map((s, i) => (
-                <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-charcoal px-3 py-2">
-                  <span className="text-slate-200">
+                <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                  <span className="text-slate-800">
                     <b>[{s.category}]</b> {s.source_name}
                   </span>
-                  <span className="text-slate-400">{s.verification_status}</span>
+                  <span className="text-slate-500">{s.verification_status}</span>
                 </div>
               ))}
             </div>
