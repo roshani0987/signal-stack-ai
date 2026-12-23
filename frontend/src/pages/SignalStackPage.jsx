@@ -102,14 +102,14 @@ export function SignalStackPage() {
             <button
               onClick={handleCrawl}
               disabled={crawling}
-              className="gradient-brand inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-purple-500/20 disabled:opacity-60"
+              className="gradient-brand inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-md shadow-purple-500/20 disabled:opacity-60"
             >
               {crawling ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
               {crawling ? "Crawling Approved Sources..." : "Run Live Signal Crawl"}
             </button>
             <Link
               to="/briefs"
-              className="rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-semibold text-white hover:bg-white/10"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
             >
               Open Monday Brief
             </Link>
@@ -120,7 +120,7 @@ export function SignalStackPage() {
       <ErrorBanner error={error} onRetry={load} />
 
       {crawlMsg && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {crawlMsg}
         </div>
       )}
@@ -129,7 +129,6 @@ export function SignalStackPage() {
         <LoadingSpinner />
       ) : (
         <>
-          {/* KPI Strip */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
               title="Approved Sources"
@@ -161,7 +160,6 @@ export function SignalStackPage() {
             />
           </div>
 
-          {/* 4 Signal Stack Pillars */}
           <div className="grid gap-5 md:grid-cols-2">
             {PILLARS.map((pillar) => {
               const Icon = pillar.icon;
@@ -171,12 +169,12 @@ export function SignalStackPage() {
                   <div>
                     <div className="mb-3 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-purple-300">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
                           <Icon className="h-5 w-5" />
                         </div>
                         <div>
-                          <h3 className="text-sm font-bold text-white">{pillar.label}</h3>
-                          <p className="text-xs text-slate-400">{pillar.desc}</p>
+                          <h3 className="text-sm font-bold text-slate-900">{pillar.label}</h3>
+                          <p className="text-xs text-slate-500">{pillar.desc}</p>
                         </div>
                       </div>
                       <Badge tone={pillar.tone}>{byCategory[pillar.key] ?? 0} Signals</Badge>
@@ -184,19 +182,19 @@ export function SignalStackPage() {
 
                     <div className="mt-4 space-y-2.5">
                       {topForPillar.length === 0 ? (
-                        <p className="rounded-xl border border-dashed border-white/10 p-4 text-center text-xs text-slate-400">
+                        <p className="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
                           No signals captured in {pillar.label} yet. Approve sources or upload internal files.
                         </p>
                       ) : (
                         topForPillar.map((sig) => (
-                          <div key={sig.id} className="rounded-xl border border-white/10 bg-charcoal p-3">
+                          <div key={sig.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                             <div className="flex items-start justify-between gap-2">
-                              <p className="line-clamp-1 text-xs font-semibold text-white">{sig.title}</p>
+                              <p className="line-clamp-1 text-xs font-semibold text-slate-900">{sig.title}</p>
                               <Badge tone={sig.priority_tier === "HIGH" ? "rose" : sig.priority_tier === "MEDIUM" ? "amber" : "slate"}>
                                 {sig.total_score?.toFixed(0)}
                               </Badge>
                             </div>
-                            <p className="mt-1 line-clamp-2 text-[11px] text-slate-400">{sig.evidence_snippet}</p>
+                            <p className="mt-1 line-clamp-2 text-[11px] text-slate-600">{sig.evidence_snippet}</p>
                             <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
                               <span>{sig.business_area}</span>
                               {sig.source_url?.startsWith("http") && (
@@ -204,7 +202,7 @@ export function SignalStackPage() {
                                   href={sig.source_url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+                                  className="inline-flex items-center gap-1 text-blue-600 hover:underline"
                                 >
                                   Source <ExternalLink className="h-3 w-3" />
                                 </a>
@@ -216,11 +214,11 @@ export function SignalStackPage() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex justify-between border-t border-white/10 pt-3 text-xs">
-                    <Link to="/sources" className="text-slate-400 hover:text-white">
+                  <div className="mt-4 flex justify-between border-t border-slate-200 pt-3 text-xs">
+                    <Link to="/sources" className="text-slate-500 hover:text-slate-900">
                       Manage Sources →
                     </Link>
-                    <Link to="/feed" className="font-semibold text-purple-400 hover:text-purple-300">
+                    <Link to="/feed" className="font-semibold text-purple-600 hover:text-purple-700">
                       Inspect Feed →
                     </Link>
                   </div>
