@@ -1,0 +1,103 @@
+[
+  {
+    "company_id": 1,
+    "company": "MeetUniversity",
+    "industry": "EdTech & Higher Education",
+    "competitors_count": 8,
+    "competitors": [
+      "Academicjobs",
+      "Altinc",
+      "Clickup",
+      "Compworth",
+      "Digitalcitizen",
+      "Studyinternational",
+      "Xranks",
+      "Youhavealternatives"
+    ],
+    "questions_count": 11,
+    "sources_total": 37,
+    "sources_approved": 33,
+    "internal_signals": 3,
+    "crawl": {
+      "company_id": 1,
+      "sources_checked": 24,
+      "new_signals": 28,
+      "duplicates_skipped": 0,
+      "errors": 7
+    },
+    "total_signals": 31,
+    "brief_id": 1,
+    "brief_pdf": "C:\\Users\\Lenovo\\OneDrive\\Documents\\profile\\signal-stack-ai\\reports\\generated\\meetuniversity_monday_brief_20261215_120401.pdf",
+    "audit_healthy": 27,
+    "audit_total": 36,
+    "context_reassessment": {
+      "company_id": 1,
+      "reassessed_sources": 37,
+      "industry": "EdTech & Higher Education",
+      "business_context": "International STEM & UK/Canada study abroad admissions marketplace with partner scholarship matching"
+    }
+  },
+  {
+    "company_id": 2,
+    "company": "Razorpay",
+    "industry": "FinTech & Financial Services",
+    "competitors_count": 6,
+    "competitors": [
+      "Alternativeto",
+      "Decentro",
+      "Rfp",
+      "Softwaresuggest",
+      "Sourceforge",
+      "Wise"
+    ],
+    "questions_count": 11,
+    "sources_total": 34,
+    "sources_approved": 25,
+    "internal_signals": 2,
+    "crawl": {
+      "company_id": 2,
+      "sources_checked": 12,
+      "new_signals": 19,
+      "duplicates_skipped": 0,
+      "errors": 2
+    },
+    "total_signals": 21,
+    "brief_id": 2,
+    "brief_pdf": "C:\\Users\\Lenovo\\OneDrive\\Documents\\profile\\signal-stack-ai\\reports\\generated\\razorpay_monday_brief_20261215_120656.pdf",
+    "audit_healthy": 25,
+    "audit_total": 33,
+    "context_reassessment": null
+  },
+  {
+    "company_id": 3,
+    "company": "Practo",
+    "industry": "HealthTech & Healthcare",
+    "competitors_count": 7,
+    "competitors": [
+      "Appsrhino",
+      "Compworth",
+      "Docplanner",
+      "Klaim",
+      "Lybrate",
+      "Markets",
+      "Zanda"
+    ],
+    "questions_count": 11,
+    "sources_total": 44,
+    "sources_approved": 26,
+    "internal_signals": 2,
+    "crawl": {
+      "company_id": 3,
+      "sources_checked": 12,
+      "new_signals": 14,
+      "duplicates_skipped": 0,
+      "errors": 4
+    },
+    "total_signals": 16,
+    "brief_id": 3,
+    "brief_pdf": "C:\\Users\\Lenovo\\OneDrive\\Documents\\profile\\signal-stack-ai\\reports\\generated\\practo_monday_brief_20261215_120853.pdf",
+    "audit_healthy": 27,
+    "audit_total": 43,
+    "context_reassessment": null
+  }
+]
