@@ -24,7 +24,13 @@ import { ErrorBanner } from "../components/ErrorBanner";
 import { EmptyState } from "../components/EmptyState";
 import { Badge } from "../components/Badge";
 
-const PIE_COLORS = ["#8B5CF6", "#3B82F6", "#10B981", "#F59E0B", "#EC4899"];
+const PIE_COLORS = ["#7C3AED", "#2563EB", "#059669", "#D97706", "#DB2777"];
+const LIGHT_TOOLTIP = {
+  backgroundColor: "#FFFFFF",
+  border: "1px solid #E2E8F0",
+  borderRadius: "10px",
+  color: "#0F172A",
+};
 
 export function AnalyticsDashboardPage() {
   const { activeCompany } = useActiveCompany();
@@ -91,11 +97,11 @@ export function AnalyticsDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={categoryData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="name" stroke="#94A3B8" fontSize={12} />
-                    <YAxis stroke="#94A3B8" fontSize={12} allowDecimals={false} />
-                    <Tooltip contentStyle={{ backgroundColor: "#0D0E14", border: "1px solid #27272A", borderRadius: "10px" }} />
-                    <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#8B5CF6" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="name" stroke="#475569" fontSize={12} />
+                    <YAxis stroke="#475569" fontSize={12} allowDecimals={false} />
+                    <Tooltip contentStyle={LIGHT_TOOLTIP} />
+                    <Bar dataKey="value" radius={[8, 8, 0, 0]} fill="#7C3AED" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -105,11 +111,11 @@ export function AnalyticsDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={dimData} layout="vertical" margin={{ left: 30 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis type="number" domain={[0, 100]} stroke="#94A3B8" fontSize={11} />
-                    <YAxis type="category" dataKey="dimension" stroke="#94A3B8" fontSize={11} width={115} />
-                    <Tooltip contentStyle={{ backgroundColor: "#0D0E14", border: "1px solid #27272A", borderRadius: "10px" }} />
-                    <Bar dataKey="score" radius={[0, 8, 8, 0]} fill="#3B82F6" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis type="number" domain={[0, 100]} stroke="#475569" fontSize={11} />
+                    <YAxis type="category" dataKey="dimension" stroke="#475569" fontSize={11} width={115} />
+                    <Tooltip contentStyle={LIGHT_TOOLTIP} />
+                    <Bar dataKey="score" radius={[0, 8, 8, 0]} fill="#2563EB" />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -119,12 +125,12 @@ export function AnalyticsDashboardPage() {
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={trendData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" />
-                    <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} />
-                    <YAxis stroke="#94A3B8" fontSize={11} />
-                    <Tooltip contentStyle={{ backgroundColor: "#0D0E14", border: "1px solid #27272A", borderRadius: "10px" }} />
-                    <Area type="monotone" dataKey="avg_score" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.2} name="Avg Signal Score" />
-                    <Area type="monotone" dataKey="signals_count" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.15} name="Signals Count" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="date" stroke="#475569" fontSize={11} />
+                    <YAxis stroke="#475569" fontSize={11} />
+                    <Tooltip contentStyle={LIGHT_TOOLTIP} />
+                    <Area type="monotone" dataKey="avg_score" stroke="#7C3AED" fill="#7C3AED" fillOpacity={0.18} name="Avg Signal Score" />
+                    <Area type="monotone" dataKey="signals_count" stroke="#2563EB" fill="#2563EB" fillOpacity={0.14} name="Signals Count" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -139,7 +145,7 @@ export function AnalyticsDashboardPage() {
                         <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: "#0D0E14", border: "1px solid #27272A", borderRadius: "10px" }} />
+                    <Tooltip contentStyle={LIGHT_TOOLTIP} />
                   </PieChart>
                 </ResponsiveContainer>
                 <ResponsiveContainer width="100%" height="100%">
@@ -149,19 +155,18 @@ export function AnalyticsDashboardPage() {
                         <Cell key={i} fill={PIE_COLORS[(i + 2) % PIE_COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip contentStyle={{ backgroundColor: "#0D0E14", border: "1px solid #27272A", borderRadius: "10px" }} />
+                    <Tooltip contentStyle={LIGHT_TOOLTIP} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
             </ChartCard>
           </div>
 
-          {/* Recent Developments Table */}
           <div className="glass-card rounded-2xl p-6">
-            <h3 className="mb-3 text-sm font-bold text-white">Top Ranked Recent Developments</h3>
+            <h3 className="mb-3 text-sm font-bold text-slate-900">Top Ranked Recent Developments</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-white/10 uppercase text-slate-400">
+                <thead className="border-b border-slate-200 uppercase text-slate-500">
                   <tr>
                     <th className="py-2.5 pr-4">Title</th>
                     <th className="py-2.5 pr-4">Category</th>
@@ -170,14 +175,14 @@ export function AnalyticsDashboardPage() {
                     <th className="py-2.5 pr-4">Score</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-slate-100">
                   {(overview?.recent_developments || []).map((r) => (
                     <tr key={r.id}>
-                      <td className="py-2.5 pr-4 font-medium text-white">{r.title}</td>
+                      <td className="py-2.5 pr-4 font-medium text-slate-900">{r.title}</td>
                       <td className="py-2.5 pr-4"><Badge tone="blue">{r.category}</Badge></td>
                       <td className="py-2.5 pr-4"><Badge tone={r.signal_polarity === "OPPORTUNITY" ? "emerald" : r.signal_polarity === "THREAT" ? "rose" : "slate"}>{r.signal_polarity}</Badge></td>
-                      <td className="py-2.5 pr-4">{r.priority_tier}</td>
-                      <td className="py-2.5 pr-4 font-bold text-purple-300">{r.total_score?.toFixed(1)}</td>
+                      <td className="py-2.5 pr-4 text-slate-700">{r.priority_tier}</td>
+                      <td className="py-2.5 pr-4 font-bold text-purple-700">{r.total_score?.toFixed(1)}</td>
                     </tr>
                   ))}
                 </tbody>
