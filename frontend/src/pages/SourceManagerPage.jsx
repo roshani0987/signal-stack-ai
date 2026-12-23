@@ -1,14 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Check,
-  ExternalLink,
-  Globe,
-  HeartPulse,
-  History,
-  Plus,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Check, ExternalLink, Globe, HeartPulse, History, Plus, Trash2, X } from "lucide-react";
 import { api } from "../services/api";
 import { useActiveCompany } from "../hooks/useActiveCompany";
 import { PageHeader } from "../components/PageHeader";
@@ -141,7 +132,6 @@ export function SourceManagerPage() {
 
       <ErrorBanner error={error} onRetry={load} />
 
-      {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {["ALL", "CUSTOMERS", "COMPETITORS", "MARKET", "INTERNAL"].map((cat) => (
@@ -151,7 +141,7 @@ export function SourceManagerPage() {
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                 catFilter === cat
                   ? "gradient-brand text-white"
-                  : "border border-white/10 bg-panel text-slate-300 hover:bg-white/10"
+                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
               {cat}
@@ -162,7 +152,7 @@ export function SourceManagerPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-xl border border-white/10 bg-panel px-3 py-1.5 text-xs text-slate-200"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700"
         >
           <option value="ALL">All Statuses</option>
           <option value="APPROVED">Approved Only</option>
@@ -178,11 +168,11 @@ export function SourceManagerPage() {
       ) : (
         <div className="space-y-3">
           {visibleSources.map((src) => (
-            <div key={src.id} className="glass-card rounded-2xl p-4 transition hover:border-purple-500/30">
+            <div key={src.id} className="glass-card rounded-2xl p-4 transition hover:border-purple-300">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-bold text-white">{src.name}</h3>
+                    <h3 className="text-sm font-bold text-slate-900">{src.name}</h3>
                     <Badge tone="blue">{src.category}</Badge>
                     <Badge tone="slate">{src.source_type}</Badge>
                     <Badge
@@ -214,22 +204,22 @@ export function SourceManagerPage() {
                       href={src.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex max-w-full items-center gap-1 truncate text-xs text-blue-400 hover:underline"
+                      className="inline-flex max-w-full items-center gap-1 truncate text-xs text-blue-600 hover:underline"
                     >
                       {src.url} <ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
                   ) : (
-                    <span className="text-xs text-slate-400">{src.url}</span>
+                    <span className="text-xs text-slate-500">{src.url}</span>
                   )}
 
-                  <p className="text-xs text-slate-300">
-                    <span className="font-semibold text-purple-300">Why relevant:</span> {src.reason_for_inclusion}
+                  <p className="text-xs text-slate-700">
+                    <span className="font-semibold text-purple-700">Why relevant:</span> {src.reason_for_inclusion}
                   </p>
 
-                  <div className="flex flex-wrap gap-4 text-[11px] text-slate-400">
-                    <span>Credibility: <b className="text-white">{src.credibility_score?.toFixed(0)}</b></span>
-                    <span>Relevance: <b className="text-white">{src.relevance_score?.toFixed(0)}</b></span>
-                    <span>Monitoring: <b className="text-white">{src.monitoring_status}</b></span>
+                  <div className="flex flex-wrap gap-4 text-[11px] text-slate-500">
+                    <span>Credibility: <b className="text-slate-900">{src.credibility_score?.toFixed(0)}</b></span>
+                    <span>Relevance: <b className="text-slate-900">{src.relevance_score?.toFixed(0)}</b></span>
+                    <span>Monitoring: <b className="text-slate-900">{src.monitoring_status}</b></span>
                     <span>Last checked: {src.last_checked ? new Date(src.last_checked).toLocaleString() : "Never"}</span>
                     <span>Last crawl OK: {src.last_successful_crawl ? new Date(src.last_successful_crawl).toLocaleString() : "Pending"}</span>
                   </div>
@@ -239,7 +229,7 @@ export function SourceManagerPage() {
                   {src.approval_status !== "APPROVED" && (
                     <button
                       onClick={() => handleApproval(src.id, "APPROVED")}
-                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                     >
                       <Check className="h-3.5 w-3.5" /> Approve
                     </button>
@@ -247,27 +237,27 @@ export function SourceManagerPage() {
                   {src.approval_status !== "REJECTED" && (
                     <button
                       onClick={() => handleApproval(src.id, "REJECTED")}
-                      className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
+                      className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-700 hover:bg-amber-100"
                     >
                       <X className="h-3.5 w-3.5" /> Pause
                     </button>
                   )}
                   <button
                     onClick={() => handleHealthCheck(src.id)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/10"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     title="Check live URL health"
                   >
-                    <HeartPulse className="h-3.5 w-3.5 text-blue-400" /> Health
+                    <HeartPulse className="h-3.5 w-3.5 text-blue-600" /> Health
                   </button>
                   <button
                     onClick={() => handleOpenHistory(src)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-slate-200 hover:bg-white/10"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
-                    <History className="h-3.5 w-3.5 text-purple-400" /> History
+                    <History className="h-3.5 w-3.5 text-purple-600" /> History
                   </button>
                   <button
                     onClick={() => handleDelete(src.id)}
-                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/15 hover:text-rose-400"
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                     title="Delete source"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -279,38 +269,37 @@ export function SourceManagerPage() {
         </div>
       )}
 
-      {/* Add Source Modal */}
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add Public Intelligence Source">
         <form onSubmit={handleAddSubmit} className="space-y-3.5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-300">Source Name *</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Source Name *</label>
             <input
               type="text"
               required
               value={newSource.name}
               onChange={(e) => setNewSource({ ...newSource, name: e.target.value })}
               placeholder="e.g. UGC Official Circulars RSS"
-              className="w-full rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-300">Public URL *</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Public URL *</label>
             <input
               type="text"
               required
               value={newSource.url}
               onChange={(e) => setNewSource({ ...newSource, url: e.target.value })}
               placeholder="https://..."
-              className="w-full rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-300">Category</label>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">Category</label>
               <select
                 value={newSource.category}
                 onChange={(e) => setNewSource({ ...newSource, category: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
               >
                 <option value="CUSTOMERS">CUSTOMERS</option>
                 <option value="COMPETITORS">COMPETITORS</option>
@@ -318,11 +307,11 @@ export function SourceManagerPage() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-300">Source Type</label>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">Source Type</label>
               <select
                 value={newSource.source_type}
                 onChange={(e) => setNewSource({ ...newSource, source_type: e.target.value })}
-                className="w-full rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
               >
                 <option value="webpage">Webpage</option>
                 <option value="rss">RSS / Atom Feed</option>
@@ -332,14 +321,14 @@ export function SourceManagerPage() {
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-300">Why is this source relevant? *</label>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">Why is this source relevant? *</label>
             <textarea
               rows={2}
               required
               value={newSource.reason_for_inclusion}
               onChange={(e) => setNewSource({ ...newSource, reason_for_inclusion: e.target.value })}
               placeholder="Explain why monitoring this source improves strategic decisions..."
-              className="w-full rounded-xl border border-white/15 bg-charcoal px-3 py-2 text-sm text-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900"
             />
           </div>
           <button type="submit" className="gradient-brand w-full rounded-xl py-2.5 text-sm font-semibold text-white">
@@ -348,28 +337,27 @@ export function SourceManagerPage() {
         </form>
       </Modal>
 
-      {/* Crawl History Modal */}
       <Modal
         open={historyModal.open}
         onClose={() => setHistoryModal({ open: false, source: null, rows: [] })}
         title={`Crawl History — ${historyModal.source?.name || ""}`}
       >
         {historyModal.rows.length === 0 ? (
-          <p className="py-6 text-center text-sm text-slate-400">No crawl attempts recorded for this source yet.</p>
+          <p className="py-6 text-center text-sm text-slate-500">No crawl attempts recorded for this source yet.</p>
         ) : (
           <div className="max-h-80 space-y-2 overflow-y-auto">
             {historyModal.rows.map((h) => (
-              <div key={h.id} className="rounded-xl border border-white/10 bg-charcoal p-3 text-xs">
+              <div key={h.id} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
                 <div className="flex items-center justify-between">
                   <Badge tone={h.status === "SUCCESS" || h.status === "NO_CHANGE" ? "emerald" : "rose"}>
                     {h.status} {h.http_status ? `(${h.http_status})` : ""}
                   </Badge>
-                  <span className="text-slate-400">{new Date(h.crawled_at).toLocaleString()}</span>
+                  <span className="text-slate-500">{new Date(h.crawled_at).toLocaleString()}</span>
                 </div>
-                <p className="mt-1.5 text-slate-300">
+                <p className="mt-1.5 text-slate-700">
                   Items found: {h.items_found} • Saved: {h.items_saved}
                 </p>
-                {h.error_message && <p className="mt-1 text-rose-300">{h.error_message}</p>}
+                {h.error_message && <p className="mt-1 text-rose-600">{h.error_message}</p>}
               </div>
             ))}
           </div>
